@@ -1,0 +1,11 @@
+<template>
+    <lightning-layout horizontal-align="center" class="slds-card">
+        <lightning-layout-item>
+            <template lwc:if={Account}>
+                <template for:each={Account} for:item="acc">
+                    <li key={acc.Id}> <b>My Account id is :- </b>{acc.Id}  <b>& My Account Name is :-</b> {acc.Name}</li>
+                </template>
+            </template>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

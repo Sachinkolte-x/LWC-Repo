@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Iam a publisher">
+        <lightning-input 
+          type="text"
+          label="Enter Your FirstName"
+          name = 'fName'
+          onchange={handleChange}
+
+        ></lightning-input>
+
+        <lightning-input 
+          type="text"
+          label="Enter Your LastName"
+          name = 'lName'
+          onchange={handleChange}
+        ></lightning-input>
+
+        <lightning-button 
+          variant="neutral"
+          label="Send" 
+          onclick={handleClick} 
+        ></lightning-button>
+    </lightning-card>
+</template>

@@ -1,0 +1,96 @@
+<template>
+    <!-- Patient Info -->
+    <lightning-layout horizontal-align="center">
+        <lightning-layout-item>
+            <lightning-icon icon-name="utility:form" size="small"></lightning-icon>
+            <h1 class="slds-text-heading_medium">
+                Enter Patient Details
+            </h1>
+        </lightning-layout-item>
+
+    </lightning-layout>
+    <hr>
+    <lightning-layout horizontal-align="spread">
+        <lightning-layout-item size="4">
+            <lightning-input type="text" name="fname" label="FirstName" required
+                onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="3">
+            <lightning-input type="text" name="mname" label="MiddleName" onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item size="4">
+            <lightning-input type="text" name="lname" label="LastName" required
+                onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <lightning-layout horizontal-align="spread">
+        <lightning-layout-item size="2">
+            <lightning-input type="number" name="age" label="Enter Your Age" required
+                onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item>
+            <lightning-input type="date" name="dob" label="Date of Birth" required
+                onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+        <lightning-layout-item>
+            <lightning-radio-group name="radioGroup" label="Gender" options={options} type="radio" value={value}
+                variant="standard" onchange={handleRadioChange} required></lightning-radio-group>
+        </lightning-layout-item>
+        <lightning-layout-item size="4">
+            <lightning-input icon-name="utility:email" name="email" type="email" label="Enter Your Email"
+                onchange={handleChange}></lightning-input>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <lightning-layout horizontal-align="space">
+        <lightning-layout-item size="6">
+            <lightning-input-address onchange={handleAddressChange} address-label="Address" street-label="Street"
+                city-label="City" province-label="State" country-label="Country" postal-code-label="PostalCode"
+                required>
+            </lightning-input-address>
+        </lightning-layout-item>
+
+        <lightning-layout-item class="slds-m-top_large" size="4">
+            <p class="slds-text-heading_medium">Incident Details</p>
+            <p>Choose Any one</p>
+
+            <ul class="slds-list_dotted">
+                <li>
+                    <lightning-input type="checkbox" label="Fire" value="Fire" onchange={incidentVal}></lightning-input>
+                </li>
+                <li>
+                    <lightning-input type="checkbox" label="Rescue" value="Rescue"
+                        onchange={incidentVal}></lightning-input>
+                </li>
+                <li>
+                    <lightning-input type="checkbox" label="Hazardous Material" value="Hazardous Material"
+                        onchange={incidentVal}></lightning-input>
+                </li>
+                <li>
+                    <lightning-input type="checkbox" label="Other" onchange={incidentOther}></lightning-input>
+                </li>
+            </ul>
+            <lightning-layout-item lwc:if={flag}>
+                <lightning-input type="text" label="Enter Other Incident Details" class="slds-p-top_medium"
+                    value={incident} onchange={incidentVal} required></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout-item>
+    </lightning-layout>
+    <hr>
+    <lightning-layout>
+        <lightning-layout-item>
+            <ul>
+                <li> <lightning-input type="checkbox" label="Above Information Enter is Correct & valid"
+                       onchange={onCheck} required></lightning-input> </li>
+            </ul>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align="center">
+
+        <lightning-layout-item>
+            <lightning-button label="Proceed" variant="neutral" onclick={handleClick} disabled={isDisabled}></lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+
+</template>

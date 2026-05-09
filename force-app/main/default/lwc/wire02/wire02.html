@@ -1,0 +1,25 @@
+<template>
+
+    <!--Account List -->
+    <h2 class="slds-text-heading_medium">Accounts</h2>
+    <template if:true={accounts.data}>
+        <template for:each={accounts.data} for:item="acc">
+            <p key={acc.Id} class="slds-m-bottom_medium">
+                <span class="slds-m-right_large">{acc.Name}</span>
+                <lightning-button variant="brand" data-id={acc.Id} label="Click me"
+                    onclick={handleAccountClick}></lightning-button>
+            </p>
+        </template>
+    </template>
+
+    <!--Contact List -->
+    <h2 class="slds-text-heading_medium">Contacts</h2>
+    <template if:true={contacts}>
+        <template for:each={contacts} for:item="con">
+            <p key={con.Id}>
+                {con.Name} - {con.Email}
+            </p>
+        </template>
+    </template>
+
+</template>

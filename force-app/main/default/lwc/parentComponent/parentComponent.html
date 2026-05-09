@@ -1,0 +1,52 @@
+<template>
+
+    <lightning-layout horizontal-align="center" class="slds-box" lwc:if={Display}>
+        <lightning-layout-item size="8" class="slds-box">
+            <c-child-component onmyinfo ={handleMyinfo} onaddresschange={handleAddress} ></c-child-component>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <!-- Patient Final Details To Submit -->
+     <template lwc:if={flag}>
+    <lightning-layout horizontal-align="center" class="slds-box">
+        <lightning-layout-item size="5" class="slds-box slds-text-align_center">
+            <h1 class="slds-text-heading_large">----Incident Report----</h1>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align="center" class="slds-box">
+        <lightning-layout-item size="8" class="slds-box">
+            <h1 class="slds-text-heading_medium "><b>Patient Details...</b></h1>
+            <ul>
+                <li class="slds-text-heading_small">Patient name is : {name}
+                </li>
+                <li class="slds-text-heading_small">Age is : {age}
+                </li>
+                <li class="slds-text-heading_small">Gender is: {name}
+                </li>
+                <li class="slds-text-heading_small">Date of Birth : {dob}
+                </li>
+                <li class="slds-text-heading_small">Email : {email}
+                </li>
+            </ul>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align="center" class="slds-box">
+        <lightning-layout-item size="8" class="slds-box">
+            <h1 class="slds-text-heading_medium "><b>Incident Details...</b></h1>
+            <ul>
+                <li class="slds-text-heading_small">Type of Incident : {incident}</li>
+                <li class="slds-text-heading_small">Street :- {street}</li>
+                <li class="slds-text-heading_small">City :- {city}</li>
+                <li class="slds-text-heading_small">State :- {state}</li>
+                <li class="slds-text-heading_small">Country:- {country}</li>
+                <li class="slds-text-heading_small">Pincode :- {pincode}</li>
+            </ul>
+        </lightning-layout-item>
+    </lightning-layout>
+    <lightning-layout horizontal-align="center">
+        <lightning-layout-item>
+            <lightning-button variant="success" label="Submit" onclick={handleClick}></lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+    </template>
+</template>

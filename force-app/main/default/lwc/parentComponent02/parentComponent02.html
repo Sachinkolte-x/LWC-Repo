@@ -1,0 +1,29 @@
+<template>
+    <c-child-component-0-2 name="sachin" lwc:ref="childCalled"></c-child-component-0-2>
+    <lightning-button variant="brand" label="click" onclick={handleClick}></lightning-button>
+
+    <lightning-button variant="brand" label="click" onclick={handleClick02}></lightning-button>
+
+
+    <!-- For Each Loop -->
+    <template for:each={Account} for:item="acc">
+        <li key={acc.id}> {acc.Name} </li>
+    </template>
+
+    <!-- Iterator it -->
+    <template iterator:it={Account}>
+
+        <template if:true={it.first}> Sachin</template>
+        <li key={it.value.id}> {it.index}-{it.value.Name}</li>
+        <template if:true={it.last}> Kolte</template>
+
+    </template>
+    <!--  -->
+    <template iterator:acc={Account}>
+
+        <template if:true={acc.first}> Sachin</template>
+        <li key={acc.value.id}> {acc.value.Name}</li>
+        <template if:true={acc.last}> Kolte</template>
+    </template>
+
+</template>
